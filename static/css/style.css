@@ -1,0 +1,211 @@
+/* 
+ * Custom Styles for Online Voting Management System
+ * Built on top of Bootstrap 5
+ */
+
+:root {
+  --navy: #0F2027;
+  --navy-light: #203A43;
+  --navy-lighter: #2C5364;
+  --primary-color: #0d6efd;
+  --bg-light-gray: #f8f9fa;
+  --text-dark: #212529;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+}
+
+.bg-navy {
+  background-color: var(--navy) !important;
+}
+
+.bg-light-gray {
+  background-color: var(--bg-light-gray);
+}
+
+.bg-light-primary {
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.text-white-50 {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.text-white-hover:hover {
+  color: white !important;
+  transition: color 0.3s ease;
+}
+
+.z-index-1 {
+  z-index: 1;
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+
+.max-w-700 {
+  max-width: 700px;
+}
+
+.max-w-600 {
+  max-width: 600px;
+}
+
+/* Navbar */
+.navbar {
+  backdrop-filter: blur(10px);
+  background-color: rgba(15, 32, 39, 0.95) !important;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: white !important;
+}
+
+.navbar-nav .nav-link.active {
+  position: relative;
+}
+
+.navbar-nav .nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background-color: var(--primary-color);
+  border-radius: 2px;
+}
+
+/* Background Patterns */
+.bg-pattern {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-pattern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* Cards & Interactivity */
+.feature-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 1rem 3rem rgba(0,0,0,.1) !important;
+}
+
+.candidate-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.candidate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 .5rem 2rem rgba(0,0,0,.15) !important;
+}
+
+.candidate-card .candidate-img-wrapper img {
+  transition: transform 0.5s ease;
+}
+
+.candidate-card:hover .candidate-img-wrapper img {
+  transform: scale(1.05);
+}
+
+/* Progress Bars */
+.progress {
+  background-color: #e9ecef;
+  border-radius: 50rem;
+  overflow: hidden;
+}
+
+.progress-bar {
+  transition: width 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Accordion Customization */
+.accordion-button:not(.collapsed) {
+  background-color: var(--bg-light-gray);
+  color: var(--navy);
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  border-color: rgba(13, 110, 253, 0.25);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Form Styles */
+.form-control:focus, .form-select:focus {
+  border-color: rgba(13, 110, 253, 0.5);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.1);
+}
+
+.input-group-text {
+  border-right: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--navy-lighter);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--navy-light);
+}
+
+/* Utilities */
+.min-vh-50 {
+  min-height: 50vh;
+}
+
+/* Mobile Responsiveness Enhancements */
+@media (max-width: 767.98px) {
+  .candidate-card .card-body {
+    padding: 1.25rem !important;
+  }
+  .display-4, .display-5 {
+    font-size: 2rem !important;
+  }
+  .result-item .d-flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+  .result-item .d-flex .text-end {
+    text-align: left !important;
+    margin-top: 0.5rem;
+  }
+}

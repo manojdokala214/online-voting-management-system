@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-navy py-5 text-white bg-pattern">
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div>
+                <h1 class="display-6 fw-bold mb-1"><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h1>
+                <p class="text-white-50 mb-0">Secure election management portal</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-light rounded-pill px-4">
+                    <i class="bi bi-house-door me-1"></i> Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="py-5 bg-light-gray">
+    <div class="container my-4">
+
+        <!-- Stats Row -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+                    <i class="bi bi-person-check-fill display-4 text-primary mb-3"></i>
+                    <h2 class="fw-bold display-5 text-primary mb-0">{{ total_votes }}</h2>
+                    <p class="text-muted fw-semibold text-uppercase small mt-2 mb-0">Total Votes Cast</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+                    <i class="bi bi-people-fill display-4 text-info mb-3"></i>
+                    <h2 class="fw-bold display-5 text-info mb-0">{{ candidates_data | length - 1 }}</h2>
+                    <p class="text-muted fw-semibold text-uppercase small mt-2 mb-0">Active Candidates</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 text-center h-100">
+                    <i class="bi bi-shield-check-fill display-4 text-success mb-3"></i>
+                    <h2 class="fw-bold text-success mb-0" style="font-size:2rem; padding-top: 0.5rem;">ACTIVE</h2>
+                    <p class="text-muted fw-semibold text-uppercase small mt-2 mb-0">Election Status</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vote Log Table -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="card-header bg-white border-bottom py-3 px-4">
+                <h4 class="fw-bold mb-0"><i class="bi bi-journal-text me-2 text-primary"></i>Vote Audit Log</h4>
+            </div>
+            <div class="card-body p-0">
+                {% if votes %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="px-4 py-3 text-muted small fw-bold text-uppercase">#</th>
+                                <th class="px-3 py-3 text-muted small fw-bold text-uppercase">Voter Name</th>
+                                <th class="px-3 py-3 text-muted small fw-bold text-uppercase">Email</th>
+                                <th class="px-3 py-3 text-muted small fw-bold text-uppercase">IP Address</th>
+                                <th class="px-3 py-3 text-muted small fw-bold text-uppercase">Voted At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for vote in votes %}
+                            <tr>
+                                <td class="px-4 text-muted small">{{ vote.id }}</td>
+                                <td class="px-3 fw-medium">{{ vote.name }}</td>
+                                <td class="px-3 text-muted small">{{ vote.email }}</td>
+                                <td class="px-3 text-muted small font-monospace">{{ vote.ip_address or 'N/A' }}</td>
+                                <td class="px-3 text-muted small">{{ vote.voted_at.strftime('%Y-%m-%d %H:%M:%S') if vote.voted_at else 'N/A' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox display-1 text-muted opacity-25 mb-3"></i>
+                    <h4 class="text-muted fw-bold">No votes recorded yet.</h4>
+                    <p class="text-muted small">The audit log will appear here as votes are cast.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-navy text-white py-5 hero-section position-relative overflow-hidden">
+    <div class="container py-5 my-md-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 z-index-1">
+                <span class="badge bg-primary px-3 py-2 rounded-pill font-weight-normal mb-3 shadow-sm">Secure. Transparent. Accessible.</span>
+                <h1 class="display-4 fw-bold mb-4">The Future of <br><span class="text-primary">Digital Democracy</span></h1>
+                <p class="lead mb-4 text-white-75">Exercise your right to vote from anywhere. Our secure online voting management system ensures a fair, transparent, and fast election process.</p>
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                    <a href="/vote" class="btn btn-primary btn-lg rounded-pill px-5 shadow">Start Voting</a>
+                    <a href="/candidates" class="btn btn-outline-light btn-lg rounded-pill px-5">View Candidates</a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0 z-index-1 text-center">
+                <!-- Voting themed illustration placeholder -->
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Voting Ballot Box" class="img-fluid rounded-4 shadow-lg border border-3 border-light opacity-90 hero-img">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Abstract Background Shape -->
+    <div class="position-absolute top-0 end-0 translate-middle-y opacity-10">
+        <svg width="600" height="600" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#ffffff" d="M37.5,-63.9C50.2,-56.3,63.1,-48.5,70.9,-36.5C78.7,-24.5,81.4,-8.3,79.5,7.5C77.6,23.3,71.1,38.7,60.8,50.7C50.5,62.7,36.4,71.3,21.1,75.4C5.8,79.5,-10.7,79.1,-25.1,73.5C-39.5,67.9,-51.8,57.1,-62.4,43.9C-73,30.7,-81.9,15.1,-83.4,-1.1C-84.9,-17.3,-79.1,-34.1,-68.8,-47.4C-58.5,-60.7,-43.7,-70.5,-29.2,-74.6C-14.7,-78.7,-0.5,-77.1,13.2,-73.4C26.9,-69.7,39.6,-63.9,37.5,-63.9Z" transform="translate(100 100) scale(1.1)" />
+        </svg>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="py-5 bg-white border-bottom border-light">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-md-3 col-6">
+                <div class="p-3">
+                    <h2 class="display-5 fw-bold text-primary mb-0 counter">4</h2>
+                    <p class="text-muted text-uppercase small fw-semibold tracking-wider mb-0 mt-2">Active Candidates</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3 border-start border-light-subtle">
+                    <h2 class="display-5 fw-bold text-primary mb-0 counter">100%</h2>
+                    <p class="text-muted text-uppercase small fw-semibold tracking-wider mb-0 mt-2">Secure Forms</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3 border-start-md border-light-subtle">
+                    <h2 class="display-5 fw-bold text-primary mb-0 counter">24/7</h2>
+                    <p class="text-muted text-uppercase small fw-semibold tracking-wider mb-0 mt-2">Accessibility</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3 border-start border-light-subtle">
+                    <h2 class="display-5 fw-bold text-primary mb-0 counter">0</h2>
+                    <p class="text-muted text-uppercase small fw-semibold tracking-wider mb-0 mt-2">Paper Waste</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 py-lg-6 bg-light" id="features">
+    <div class="container my-5">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="text-primary fw-bold text-uppercase small tracking-wider">System Advantages</span>
+            <h2 class="fw-bold mt-2 mb-3">Why Choose Digital Voting?</h2>
+            <p class="text-muted">Our platform is designed to overcome traditional voting hurdles by leveraging modern web technologies to deliver a superior electoral experience.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm feature-card rounded-4 align-items-center text-center p-4">
+                    <div class="feature-icon-wrapper bg-primary bg-opacity-10 text-primary mb-4 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-shield-lock fs-1"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h5 class="card-title fw-bold mb-3">Secure Voting</h5>
+                        <p class="card-text text-muted small">Advanced data validation and database integrity constraints ensure every vote is recorded safely and accurately.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm feature-card rounded-4 align-items-center text-center p-4">
+                    <div class="feature-icon-wrapper bg-primary bg-opacity-10 text-primary mb-4 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-bar-chart-line fs-1"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h5 class="card-title fw-bold mb-3">Transparent Results</h5>
+                        <p class="card-text text-muted small">Real-time vote aggregation presented visually through clear progress bars, maintaining complete trust in the system.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm feature-card rounded-4 align-items-center text-center p-4">
+                    <div class="feature-icon-wrapper bg-primary bg-opacity-10 text-primary mb-4 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-lightning-charge fs-1"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h5 class="card-title fw-bold mb-3">Fast Vote Counting</h5>
+                        <p class="card-text text-muted small">Digital submission means votes are tabulated instantly. No more waiting days for manual ballot counting to finish.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm feature-card rounded-4 align-items-center text-center p-4">
+                    <div class="feature-icon-wrapper bg-primary bg-opacity-10 text-primary mb-4 rounded-circle d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-globe fs-1"></i>
+                    </div>
+                    <div class="card-body p-0">
+                        <h5 class="card-title fw-bold mb-3">Accessible Anywhere</h5>
+                        <p class="card-text text-muted small">Fully responsive design allows voters to participate from desktops, tablets, or smartphones without downloading an app.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-navy text-white text-center cta-section position-relative">
+    <div class="container py-4 position-relative z-index-1">
+        <h2 class="fw-bold mb-3">Ready to Make Your Voice Heard?</h2>
+        <p class="mb-4 text-white-75 max-w-600 mx-auto">The voting lines are currently open. Ensure you have reviewed the candidates before casting your final vote.</p>
+        <a href="/vote" class="btn btn-primary btn-lg px-5 rounded-pill shadow-lg">Cast Your Vote Now</a>
+    </div>
+    <!-- Abstract pattern overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden opacity-5 pointer-events-none">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+    </div>
+</section>
+{% endblock %}

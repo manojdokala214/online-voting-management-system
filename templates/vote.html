@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-navy py-5 text-white bg-pattern">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold mb-3">Cast Your Vote</h1>
+        <p class="lead max-w-700 mx-auto text-white-75">Secure, verified, and final. Please fill out the form carefully.</p>
+    </div>
+</div>
+
+<section class="py-5 bg-light flex-grow-1 d-flex align-items-center">
+    <div class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-md-4 bg-primary text-white p-4 d-none d-md-flex flex-column justify-content-center">
+                            <i class="bi bi-shield-check display-1 mb-4 opacity-75"></i>
+                            <h4 class="fw-bold mb-3">Secure Ballot</h4>
+                            <p class="small opacity-75 mb-0">Your vote is stored securely with an encrypted audit trail.</p>
+                        </div>
+                        <div class="col-md-8 p-4 p-md-5">
+
+                            <h3 class="fw-bold mb-4">Official Ballot Form</h3>
+
+                            <form action="{{ url_for('submit') }}" method="POST" id="votingForm" class="needs-validation" novalidate>
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <!-- Name -->
+                                <div class="mb-4">
+                                    <label for="name" class="form-label fw-medium text-dark">Full Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control bg-light border-start-0 ps-0" id="name" name="name" placeholder="John Doe" required minlength="3">
+                                        <div class="invalid-feedback">Please provide your full true name.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Date of Birth -->
+                                <div class="mb-4">
+                                    <label for="dob" class="form-label fw-medium text-dark">Date of Birth</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-calendar3"></i></span>
+                                        <input type="date" class="form-control bg-light border-start-0 ps-0" id="dob" name="dob" required>
+                                        <div class="invalid-feedback" id="dobError">You must be at least 18 years old to vote.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="mb-4">
+                                    <label for="email" class="form-label fw-medium text-dark">Email Address</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-envelope"></i></span>
+                                        <input type="email" class="form-control bg-light border-start-0 ps-0" id="email" name="email" placeholder="john.doe@example.com" required>
+                                        <div class="invalid-feedback">Please provide a valid email format.</div>
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Candidate -->
+                                <div class="mb-4">
+                                    <label for="candidate" class="form-label fw-medium text-dark">Select Candidate</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-person-badge"></i></span>
+                                        <select class="form-select bg-light border-start-0 ps-0" id="candidate" name="candidate" required>
+                                            <option value="" disabled selected>Choose your candidate...</option>
+                                            {% for candidate in candidates %}
+                                                <option value="{{ candidate.id }}" {% if request.args.get('candidate') == candidate.id %}selected{% endif %}>
+                                                    {{ candidate.name }} — {{ candidate.party }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                        <div class="invalid-feedback">You must select a candidate.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Confirmation Checkbox -->
+                                <div class="mb-4 form-check bg-light-gray p-3 rounded-3 border">
+                                    <input type="checkbox" class="form-check-input ms-1 me-2 mt-1" id="confirmation" required>
+                                    <label class="form-check-label text-dark small ms-2" for="confirmation">
+                                        I confirm this information is accurate and I understand this vote is <strong>final and cannot be altered</strong>.
+                                    </label>
+                                    <div class="invalid-feedback ps-3 ms-2 mt-2">You must agree before voting.</div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="d-grid mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm d-flex justify-content-center align-items-center py-3" id="submitBtn">
+                                        <i class="bi bi-check-circle me-2"></i> Submit Official Vote
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmVoteModal" tabindex="-1" aria-labelledby="confirmVoteModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header bg-navy text-white border-0 py-3 rounded-top-4">
+        <h5 class="modal-title fw-bold" id="confirmVoteModalLabel"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i> Confirm Vote Submission</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4 text-center">
+        <div class="bg-light rounded-circle d-inline-flex p-4 mb-3 text-primary">
+            <i class="bi bi-inbox-fill display-4"></i>
+        </div>
+        <h4 class="fw-bold mb-3">Are you totally sure?</h4>
+        <p class="text-muted">You are about to cast your vote for <strong id="modalCandidateName" class="text-dark"></strong>.</p>
+        <p class="text-danger small fw-semibold"><i class="bi bi-shield-lock me-1"></i> Once submitted, your vote is permanent and cannot be modified.</p>
+      </div>
+      <div class="modal-footer border-top-0 d-flex justify-content-center pb-4">
+        <button type="button" class="btn btn-light btn-lg px-4 rounded-pill border" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary btn-lg px-4 rounded-pill shadow-sm" id="confirmSubmitBtn">Yes, Cast My Vote</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

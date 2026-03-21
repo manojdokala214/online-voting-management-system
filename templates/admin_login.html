@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light-gray py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-10 col-md-7 col-lg-5">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <!-- Header -->
+                    <div class="bg-navy text-white text-center p-5">
+                        <i class="bi bi-shield-lock-fill display-3 mb-3 text-primary"></i>
+                        <h2 class="fw-bold">Admin Panel</h2>
+                        <p class="text-white-50 mb-0 small">Authorized personnel only</p>
+                    </div>
+                    <!-- Form -->
+                    <div class="card-body p-4 p-md-5">
+                        <form action="{{ url_for('admin_login') }}" method="POST">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <div class="mb-4">
+                                <label for="username" class="form-label fw-medium">Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                                    <input type="text" id="username" name="username" class="form-control bg-light border-start-0 ps-0" placeholder="admin" required autocomplete="off">
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label fw-medium">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                    <input type="password" id="password" name="password" class="form-control bg-light border-start-0 ps-0" placeholder="••••••••" required>
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i> Login to Admin
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <p class="text-center text-muted small mt-4">
+                    <a href="/" class="text-decoration-none text-muted"><i class="bi bi-arrow-left me-1"></i>Back to Home</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

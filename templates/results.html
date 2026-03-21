@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-navy py-5 text-white bg-pattern">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold mb-3">Live Election Results</h1>
+        <p class="lead max-w-700 mx-auto text-white-75">Transparent and real-time tabulation of all verified digital ballots.</p>
+    </div>
+</div>
+
+<section class="py-5 bg-light-gray flex-grow-1">
+    <div class="container my-4">
+
+        <!-- Summary Stats -->
+        <div class="row justify-content-center mb-5 mt-n5 position-relative z-index-1">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow text-center rounded-4 overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-sm-6 p-4 bg-white">
+                            <h6 class="text-uppercase text-muted fw-bold tracking-wider mb-2">Total Votes Cast</h6>
+                            <h2 class="display-5 fw-bold text-primary mb-0">{{ total_votes }}</h2>
+                        </div>
+                        <div class="col-sm-6 p-4 bg-light">
+                            <h6 class="text-uppercase text-muted fw-bold tracking-wider mb-2">Status</h6>
+                            <div class="d-inline-flex align-items-center mt-2">
+                                <span class="spinner-grow spinner-grow-sm text-success me-2" role="status" aria-hidden="true"></span>
+                                <h3 class="fw-bold text-success mb-0 d-inline">Live</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                {% if total_votes > 0 %}
+                <!-- Charts Row -->
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                            <h5 class="fw-bold mb-3 text-center"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Vote Distribution</h5>
+                            <canvas id="pieChart" height="250"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white h-100">
+                            <h5 class="fw-bold mb-3 text-center"><i class="bi bi-bar-chart-fill text-primary me-2"></i>Votes by Candidate</h5>
+                            <canvas id="barChart" height="250"></canvas>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Progress Bar Standings -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 mb-5 bg-white">
+                    <h3 class="fw-bold mb-4 border-bottom pb-3">Tabulation Standings</h3>
+
+                    {% if total_votes == 0 %}
+                    <div class="text-center py-5">
+                        <i class="bi bi-bar-chart text-muted display-1 opacity-25 mb-3"></i>
+                        <h4 class="text-muted fw-bold">No Votes Yet</h4>
+                        <p class="text-muted small">Be the first to cast your ballot.</p>
+                        <a href="/vote" class="btn btn-primary mt-3 rounded-pill">Vote Now</a>
+                    </div>
+                    {% else %}
+                        {% for candidate in results %}
+                        <div class="mb-4 result-item">
+                            <div class="d-flex justify-content-between align-items-end mb-2">
+                                <div>
+                                    {% if loop.index == 1 %}
+                                    <span class="badge bg-warning text-dark rounded-pill px-2 py-1 small mb-1"><i class="bi bi-trophy-fill me-1"></i>Leading</span><br>
+                                    {% endif %}
+                                    <h5 class="fw-bold mb-0 text-dark">{{ candidate.name }}</h5>
+                                    <span class="small text-muted">{{ candidate.party }}</span>
+                                </div>
+                                <div class="text-end">
+                                    <h4 class="fw-bold text-primary mb-0">{{ candidate.percentage }}%</h4>
+                                    <span class="small fw-medium text-muted">{{ candidate.count }} votes</span>
+                                </div>
+                            </div>
+                            {% set bar_class = "bg-primary" %}
+                            {% if loop.index == 1 %}{% set bar_class = "bg-primary bg-gradient" %}
+                            {% elif loop.index == 2 %}{% set bar_class = "bg-info bg-gradient" %}
+                            {% elif loop.index == 3 %}{% set bar_class = "bg-secondary bg-gradient" %}{% endif %}
+                            <div class="progress rounded-pill shadow-sm" style="height: 20px;">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated {{ bar_class }}"
+                                     role="progressbar"
+                                     style="width: 0%"
+                                     data-width="{{ candidate.percentage }}%"
+                                     aria-valuenow="{{ candidate.percentage }}"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mb-4">
+                    <h3 class="fw-bold mb-4 text-center">Frequently Asked Questions</h3>
+                    <div class="accordion accordion-flush" id="faqAccordion">
+                        <div class="accordion-item border rounded-3 mb-2 shadow-sm">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button rounded-3 fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <i class="bi bi-shield-check text-primary me-2"></i> Is voting secure?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Yes. We use CSRF tokens to prevent form spoofing, server-side input validation, parameterized SQL queries to prevent injection, and an audit log that records every vote's IP address and timestamp.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border rounded-3 mb-2 shadow-sm">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button rounded-3 fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <i class="bi bi-x-circle text-primary me-2"></i> Can I vote more than once?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    No. The system enforces a strict "one person, one vote" policy using a UNIQUE database constraint on the email column. Even if you try to submit again, the database will reject it.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border rounded-3 shadow-sm">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button rounded-3 fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <i class="bi bi-clock-history text-primary me-2"></i> When are final results available?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    This results page updates in real-time as votes are cast. The official final tally will be verified and announced once polls officially close on Dec 31, 2026.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    // Data passed from Flask
+    const chartLabels  = {{ results | map(attribute='name')       | list | tojson }};
+    const chartCounts  = {{ results | map(attribute='count')      | list | tojson }};
+    const chartPercent = {{ results | map(attribute='percentage') | list | tojson }};
+    const totalVotes   = {{ total_votes }};
+
+    const COLORS = [
+        '#4f46e5', '#06b6d4', '#f59e0b', '#10b981', '#ef4444',
+        '#8b5cf6', '#ec4899', '#14b8a6', '#f97316', '#64748b'
+    ];
+
+    if (totalVotes > 0) {
+        // Pie Chart
+        new Chart(document.getElementById('pieChart'), {
+            type: 'doughnut',
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    data: chartCounts,
+                    backgroundColor: COLORS.slice(0, chartLabels.length),
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 16, font: { size: 12 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => ` ${ctx.label}: ${ctx.parsed} votes (${chartPercent[ctx.dataIndex]}%)`
+                        }
+                    }
+                },
+                cutout: '55%',
+                animation: { animateScale: true }
+            }
+        });
+
+        // Bar Chart
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: 'Votes',
+                    data: chartCounts,
+                    backgroundColor: COLORS.slice(0, chartLabels.length),
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => ` ${ctx.parsed.x} votes (${chartPercent[ctx.dataIndex]}%)`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { color: '#f0f0f0' },
+                        ticks: { precision: 0 }
+                    },
+                    y: { grid: { display: false } }
+                },
+                animation: { duration: 800 }
+            }
+        });
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-navy py-5 text-white bg-pattern">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold mb-3">Official Candidates</h1>
+        <p class="lead max-w-700 mx-auto text-white-75">Review the profiles and platforms of our active candidates before casting your vote.</p>
+    </div>
+</div>
+
+<section class="py-5 bg-light-gray flex-grow-1">
+    <div class="container my-4">
+        <div class="row g-4">
+            {% for candidate in candidates %}
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm candidate-card rounded-4 overflow-hidden position-relative group">
+                    <!-- Candidate Image placeholder -->
+                    <div class="bg-light-subtle position-relative candidate-img-wrapper" style="aspect-ratio: 4/3;">
+                        {% if candidate.id == 'nota' %}
+                            <!-- NOTA Placeholder -->
+                            <div class="w-100 h-100 bg-secondary d-flex align-items-center justify-content-center text-white p-4 text-center">
+                                <i class="bi bi-person-x-fill display-1 opacity-50"></i>
+                            </div>
+                        {% else %}
+                            <!-- Load specific candidate image properly -->
+                            <img src="{{ url_for('static', filename=candidate.image) }}" alt="{{ candidate.name }}" class="w-100 h-100 object-fit-cover" onerror="this.src='https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80'">
+                        {% endif %}
+                        
+                        <div class="position-absolute bottom-0 start-0 w-100 p-3 bg-gradient-dark text-white">
+                            <span class="badge bg-primary text-uppercase tracking-wider rounded-pill">{{ candidate.party }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h4 class="card-title fw-bold mb-2">{{ candidate.name }}</h4>
+                        <p class="card-text text-muted small flex-grow-1 mb-4">{{ candidate.description }}</p>
+                        
+                        <a href="{{ url_for('vote') }}?candidate={{ candidate.id }}" class="btn btn-outline-primary rounded-pill w-100 fw-medium btn-vote">
+                            {% if candidate.id == 'nota' %}
+                                Select NOTA
+                            {% else %}
+                                Vote for {{ candidate.name.split(' ')[0] }}
+                            {% endif %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-5">
+            <div class="alert alert-info border-0 shadow-sm d-inline-block rounded-4 mx-auto py-3 px-4">
+                <i class="bi bi-info-circle-fill me-2 text-info"></i>
+                <span class="text-dark small fw-medium">All candidate platforms have been verified by the Election Commission.</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

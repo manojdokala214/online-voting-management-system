@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="bg-navy py-5 text-white bg-pattern">
+    <div class="container py-4 text-center">
+        <h1 class="display-5 fw-bold mb-3">About The System</h1>
+        <p class="lead max-w-700 mx-auto text-white-75">Learn more about how our digital voting infrastructure is revolutionizing the democratic process.</p>
+    </div>
+</div>
+
+<section class="py-5 bg-white">
+    <div class="container my-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <!-- Using Unsplash image for the "About" section -->
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1555848962-6e79363ec58f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Democracy and Technology" class="img-fluid rounded-4 shadow-lg w-100 object-fit-cover" style="height: 400px;">
+                    <div class="position-absolute bottom-0 end-0 bg-primary text-white p-4 rounded-4 shadow-lg translate-middle-y me-n4 d-none d-md-block">
+                        <h3 class="fw-bold mb-0">100%</h3>
+                        <p class="mb-0 small text-uppercase tracking-wider">Secure</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="text-primary fw-bold text-uppercase small tracking-wider mb-2 d-block">Our Mission</span>
+                <h2 class="fw-bold mb-4">Empowering Voters with Secure Technology</h2>
+                
+                <p class="text-muted mb-4">The Online Voting Management System (OVMS) was built to address the limitations of traditional paper-based elections. We provide a platform that guarantees complete anonymity and unparalleled security for every ballot cast.</p>
+                
+                <div class="d-flex mb-4 align-items-start">
+                    <div class="flex-shrink-0 bg-light-primary text-primary rounded-circle p-3 d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-shield-check fs-4"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Secure Online Voting</h5>
+                        <p class="text-muted small mb-0">Utilizing robust encryption and direct database integration to prevent tampering and ensure ballot integrity.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex mb-4 align-items-start">
+                    <div class="flex-shrink-0 bg-light-primary text-primary rounded-circle p-3 d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-person-lines-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Fair Election Process</h5>
+                        <p class="text-muted small mb-0">Strict "one user, one vote" validation via email constraints guarantees immediate disqualification of duplicate attempts.</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex mb-0 align-items-start">
+                    <div class="flex-shrink-0 bg-light-primary text-primary rounded-circle p-3 d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-device-ssd fs-4"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Digital Vote Management</h5>
+                        <p class="text-muted small mb-0">Automated tallying provides real-time, error-free results, eliminating the human error inherent in manual counting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team/Trust Section -->
+<section class="py-5 bg-light border-top border-light-subtle">
+    <div class="container text-center py-4">
+        <h3 class="fw-bold mb-4">Built on Trust</h3>
+        <p class="text-muted max-w-700 mx-auto mb-5">Our system is built using modern full-stack web technologies including Python, Flask, SQLite, and responsive Bootstrap 5 components to deliver an academic standard solution.</p>
+        
+        <div class="row justify-content-center g-4">
+            <div class="col-md-4 col-sm-6">
+                <div class="card border-0 shadow-sm h-100 bg-white p-4 rounded-4">
+                    <i class="bi bi-code-slash fs-1 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Modern Stack</h5>
+                    <p class="small text-muted mb-0">Built efficiently with Flask and Jinja2 templates.</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card border-0 shadow-sm h-100 bg-white p-4 rounded-4">
+                    <i class="bi bi-database fs-1 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Reliable Data</h5>
+                    <p class="small text-muted mb-0">Powered by lightweight, fast SQLite storage.</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="card border-0 shadow-sm h-100 bg-white p-4 rounded-4">
+                    <i class="bi bi-phone-fill fs-1 text-primary mb-3"></i>
+                    <h5 class="fw-bold">Fully Responsive</h5>
+                    <p class="small text-muted mb-0">Optimized UI using Bootstrap 5 principles.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
