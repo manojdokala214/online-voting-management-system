@@ -16,7 +16,7 @@ A secure and interactive web-based voting application built with Python and Flas
 *   **Backend**: Python, Flask
 *   **Database**: SQLite (`votes.db`)
 *   **Frontend**: HTML, CSS, JavaScript (Chart.js for analytics)
-*   **Security**: Flask-WTF (CSRF protection), smtplib (Email OTP), .env for environment variables.
+*   **Security**: Flask-WTF (CSRF protection), .env for environment variables.
 
 ## ⚙️ Setup and Installation
 
